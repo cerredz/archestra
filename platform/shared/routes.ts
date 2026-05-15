@@ -339,6 +339,10 @@ export const RouteId = {
   // Appearance Settings Routes
   GetAppearanceSettings: "getAppearanceSettings",
   UpdateAppearanceSettings: "updateAppearanceSettings",
+  GetAnnouncement: "getAnnouncement",
+  CreateAnnouncement: "createAnnouncement",
+  UpdateAnnouncement: "updateAnnouncement",
+  DeleteAnnouncement: "deleteAnnouncement",
 
   // Security Settings Routes
   UpdateSecuritySettings: "updateSecuritySettings",

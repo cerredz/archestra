@@ -46,6 +46,7 @@ export function useAppearanceSettings(enabled = true) {
  */
 export const organizationKeys = {
   all: ["organization"] as const,
+  announcement: () => [...organizationKeys.all, "announcement"] as const,
   invitations: () => [...organizationKeys.all, "invitations"] as const,
   invitation: (id: string) => [...organizationKeys.invitations(), id] as const,
   activeOrg: () => [...organizationKeys.all, "active"] as const,
@@ -57,6 +58,105 @@ export const organizationKeys = {
   memberSignupStatus: () =>
     [...organizationKeys.all, "member-signup-status"] as const,
 };
+
+export type AnnouncementSettings = archestraApiTypes.GetAnnouncementResponse;
+
+type AnnouncementSettingsPayload = NonNullable<
+  archestraApiTypes.CreateAnnouncementData["body"]
+>;
+
+function requireAnnouncementSettings(
+  settings: AnnouncementSettings | undefined,
+) {
+  if (!settings) {
+    throw new Error("Failed to load announcement settings");
+  }
+
+  return settings;
+}
+
+export function useAnnouncementSettings(enabled = true) {
+  return useQuery({
+    queryKey: organizationKeys.announcement(),
+    queryFn: async () => {
+      const { data, error } = await archestraApiSdk.getAnnouncement();
+      if (error) {
+        throw new Error("Failed to load announcement settings");
+      }
+      return requireAnnouncementSettings(data);
+    },
+    enabled,
+    retry: false,
+    throwOnError: false,
+  });
+}
+
+export function useCreateAnnouncementSettings() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (body: AnnouncementSettingsPayload) => {
+      const { data, error } = await archestraApiSdk.createAnnouncement({
+        body,
+      });
+      if (error) {
+        throw new Error("Failed to create announcement");
+      }
+      return requireAnnouncementSettings(data);
+    },
+    onSuccess: (settings) => {
+      if (!settings) return;
+      queryClient.setQueryData(organizationKeys.announcement(), settings);
+      toast.success("Announcement created");
+    },
+    onError: () => {
+      toast.error("Failed to create announcement");
+    },
+  });
+}
+
+export function useUpdateAnnouncementSettings() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (body: AnnouncementSettingsPayload) => {
+      const { data, error } = await archestraApiSdk.updateAnnouncement({
+        body,
+      });
+      if (error) {
+        throw new Error("Failed to update announcement");
+      }
+      return requireAnnouncementSettings(data);
+    },
+    onSuccess: (settings) => {
+      if (!settings) return;
+      queryClient.setQueryData(organizationKeys.announcement(), settings);
+      toast.success("Announcement updated");
+    },
+    onError: () => {
+      toast.error("Failed to update announcement");
+    },
+  });
+}
+
+export function useDeleteAnnouncementSettings() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      const { data, error } = await archestraApiSdk.deleteAnnouncement();
+      if (error) {
+        throw new Error("Failed to delete announcement");
+      }
+      return requireAnnouncementSettings(data);
+    },
+    onSuccess: (settings) => {
+      if (!settings) return;
+      queryClient.setQueryData(organizationKeys.announcement(), settings);
+      toast.success("Announcement deleted");
+    },
+    onError: () => {
+      toast.error("Failed to delete announcement");
+    },
+  });
+}
 
 /**
  * Fetch invitation details by ID

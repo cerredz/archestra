@@ -2,6 +2,25 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
 export function proxy(req: NextRequest) {
+  const maintenanceMessage =
+    process.env.ARCHESTRA_MAINTENANCE_MODE_MESSAGE?.trim();
+
+  if (maintenanceMessage && !isMaintenanceBypass(req)) {
+    if (isApiRequest(req)) {
+      return NextResponse.json(
+        {
+          error: {
+            message: maintenanceMessage,
+            type: "service_unavailable",
+          },
+        },
+        { status: 503 },
+      );
+    }
+
+    return NextResponse.rewrite(new URL("/maintenance", req.url));
+  }
+
   // Redirect root to /chat before any client components render
   if (req.nextUrl.pathname === "/") {
     return NextResponse.redirect(new URL("/chat", req.url));
@@ -61,6 +80,21 @@ const shouldLogApiRequest = (req: NextRequest) => {
   // log request before it is proxied via nextjs rewrites
   // see rewrites() config in next.config.ts
   return pathname.startsWith("/api") || pathname.startsWith("/v1");
+};
+
+const isApiRequest = (req: NextRequest) =>
+  req.nextUrl.pathname.startsWith("/api") ||
+  req.nextUrl.pathname.startsWith("/v1");
+
+const isMaintenanceBypass = (req: NextRequest) => {
+  const { pathname } = req.nextUrl;
+  return (
+    pathname === "/maintenance" ||
+    pathname.startsWith("/_next/") ||
+    pathname === "/favicon.ico" ||
+    pathname === "/robots.txt" ||
+    pathname === "/sitemap.xml"
+  );
 };
 
 const isSamlCallback = (req: NextRequest) => {

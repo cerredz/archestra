@@ -90,6 +90,7 @@ describe("useSettingsTabs", () => {
       team: ["read"],
       ac: ["read"],
       organizationSettings: ["read"],
+      announcement: ["read"],
       apiKey: ["read"],
       llmSettings: ["read"],
       agentSettings: ["read"],
@@ -102,6 +103,7 @@ describe("useSettingsTabs", () => {
     await waitFor(() => {
       const labels = getTabLabels(result.current);
       expect(labels).toContain("API Keys");
+      expect(labels).toContain("Announcements");
       expect(labels).toContain("Agents");
       expect(labels).toContain("LLM");
       expect(labels).toContain("Users");
@@ -249,6 +251,7 @@ describe("useSettingsTabs", () => {
       identityProvider: ["read"],
       secret: ["read"],
       organizationSettings: ["read"],
+      announcement: ["read"],
       apiKey: ["read"],
       llmSettings: ["read"],
       agentSettings: ["read"],
@@ -263,6 +266,7 @@ describe("useSettingsTabs", () => {
       expect(labels).toEqual([
         "Your Account",
         "API Keys",
+        "Announcements",
         "Agents",
         "LLM",
         "Connect page",

@@ -41738,6 +41738,8 @@ export type GetOrganizationResponses = {
         animateChatPlaceholders: boolean;
         iconLogo: string | null;
         chatErrorSupportMessage: string | null;
+        announcementContent: string | null;
+        announcementExpiresAt: string | null;
         slimChatErrorUi: boolean;
         showTwoFactor: boolean;
         oauthAccessTokenLifetimeSeconds: number;
@@ -41756,6 +41758,348 @@ export type GetOrganizationResponses = {
 };
 
 export type GetOrganizationResponse = GetOrganizationResponses[keyof GetOrganizationResponses];
+
+export type DeleteAnnouncementData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/organization/announcement';
+};
+
+export type DeleteAnnouncementErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        error: {
+            message: string;
+            type: 'api_validation_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        error: {
+            message: string;
+            type: 'api_authentication_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        error: {
+            message: string;
+            type: 'api_authorization_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        error: {
+            message: string;
+            type: 'api_not_found_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        error: {
+            message: string;
+            type: 'api_conflict_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        error: {
+            message: string;
+            type: 'api_internal_server_error';
+            internal_code?: string;
+        };
+    };
+};
+
+export type DeleteAnnouncementError = DeleteAnnouncementErrors[keyof DeleteAnnouncementErrors];
+
+export type DeleteAnnouncementResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        content: string | null;
+        expiresAt: string | null;
+    };
+};
+
+export type DeleteAnnouncementResponse = DeleteAnnouncementResponses[keyof DeleteAnnouncementResponses];
+
+export type GetAnnouncementData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/organization/announcement';
+};
+
+export type GetAnnouncementErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        error: {
+            message: string;
+            type: 'api_validation_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        error: {
+            message: string;
+            type: 'api_authentication_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        error: {
+            message: string;
+            type: 'api_authorization_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        error: {
+            message: string;
+            type: 'api_not_found_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        error: {
+            message: string;
+            type: 'api_conflict_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        error: {
+            message: string;
+            type: 'api_internal_server_error';
+            internal_code?: string;
+        };
+    };
+};
+
+export type GetAnnouncementError = GetAnnouncementErrors[keyof GetAnnouncementErrors];
+
+export type GetAnnouncementResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        content: string | null;
+        expiresAt: string | null;
+    };
+};
+
+export type GetAnnouncementResponse = GetAnnouncementResponses[keyof GetAnnouncementResponses];
+
+export type UpdateAnnouncementData = {
+    body: {
+        content: string;
+        expiresAt?: unknown;
+    };
+    path?: never;
+    query?: never;
+    url: '/api/organization/announcement';
+};
+
+export type UpdateAnnouncementErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        error: {
+            message: string;
+            type: 'api_validation_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        error: {
+            message: string;
+            type: 'api_authentication_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        error: {
+            message: string;
+            type: 'api_authorization_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        error: {
+            message: string;
+            type: 'api_not_found_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        error: {
+            message: string;
+            type: 'api_conflict_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        error: {
+            message: string;
+            type: 'api_internal_server_error';
+            internal_code?: string;
+        };
+    };
+};
+
+export type UpdateAnnouncementError = UpdateAnnouncementErrors[keyof UpdateAnnouncementErrors];
+
+export type UpdateAnnouncementResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        content: string | null;
+        expiresAt: string | null;
+    };
+};
+
+export type UpdateAnnouncementResponse = UpdateAnnouncementResponses[keyof UpdateAnnouncementResponses];
+
+export type CreateAnnouncementData = {
+    body: {
+        content: string;
+        expiresAt?: unknown;
+    };
+    path?: never;
+    query?: never;
+    url: '/api/organization/announcement';
+};
+
+export type CreateAnnouncementErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        error: {
+            message: string;
+            type: 'api_validation_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        error: {
+            message: string;
+            type: 'api_authentication_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        error: {
+            message: string;
+            type: 'api_authorization_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        error: {
+            message: string;
+            type: 'api_not_found_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        error: {
+            message: string;
+            type: 'api_conflict_error';
+            internal_code?: string;
+        };
+    };
+    /**
+     * Default Response
+     */
+    500: {
+        error: {
+            message: string;
+            type: 'api_internal_server_error';
+            internal_code?: string;
+        };
+    };
+};
+
+export type CreateAnnouncementError = CreateAnnouncementErrors[keyof CreateAnnouncementErrors];
+
+export type CreateAnnouncementResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        content: string | null;
+        expiresAt: string | null;
+    };
+};
+
+export type CreateAnnouncementResponse = CreateAnnouncementResponses[keyof CreateAnnouncementResponses];
 
 export type GetAppearanceSettingsData = {
     body?: never;
@@ -42009,6 +42353,8 @@ export type UpdateAppearanceSettingsResponses = {
         animateChatPlaceholders: boolean;
         iconLogo: string | null;
         chatErrorSupportMessage: string | null;
+        announcementContent: string | null;
+        announcementExpiresAt: string | null;
         slimChatErrorUi: boolean;
         showTwoFactor: boolean;
         oauthAccessTokenLifetimeSeconds: number;
@@ -42153,6 +42499,8 @@ export type UpdateSecuritySettingsResponses = {
         animateChatPlaceholders: boolean;
         iconLogo: string | null;
         chatErrorSupportMessage: string | null;
+        announcementContent: string | null;
+        announcementExpiresAt: string | null;
         slimChatErrorUi: boolean;
         showTwoFactor: boolean;
         oauthAccessTokenLifetimeSeconds: number;
@@ -42300,6 +42648,8 @@ export type UpdateLlmSettingsResponses = {
         animateChatPlaceholders: boolean;
         iconLogo: string | null;
         chatErrorSupportMessage: string | null;
+        announcementContent: string | null;
+        announcementExpiresAt: string | null;
         slimChatErrorUi: boolean;
         showTwoFactor: boolean;
         oauthAccessTokenLifetimeSeconds: number;
@@ -42446,6 +42796,8 @@ export type UpdateAgentSettingsResponses = {
         animateChatPlaceholders: boolean;
         iconLogo: string | null;
         chatErrorSupportMessage: string | null;
+        announcementContent: string | null;
+        announcementExpiresAt: string | null;
         slimChatErrorUi: boolean;
         showTwoFactor: boolean;
         oauthAccessTokenLifetimeSeconds: number;
@@ -42599,6 +42951,8 @@ export type UpdateConnectionSettingsResponses = {
         animateChatPlaceholders: boolean;
         iconLogo: string | null;
         chatErrorSupportMessage: string | null;
+        announcementContent: string | null;
+        announcementExpiresAt: string | null;
         slimChatErrorUi: boolean;
         showTwoFactor: boolean;
         oauthAccessTokenLifetimeSeconds: number;
@@ -42743,6 +43097,8 @@ export type UpdateAuthSettingsResponses = {
         animateChatPlaceholders: boolean;
         iconLogo: string | null;
         chatErrorSupportMessage: string | null;
+        announcementContent: string | null;
+        announcementExpiresAt: string | null;
         slimChatErrorUi: boolean;
         showTwoFactor: boolean;
         oauthAccessTokenLifetimeSeconds: number;
@@ -42889,6 +43245,8 @@ export type UpdateKnowledgeSettingsResponses = {
         animateChatPlaceholders: boolean;
         iconLogo: string | null;
         chatErrorSupportMessage: string | null;
+        announcementContent: string | null;
+        announcementExpiresAt: string | null;
         slimChatErrorUi: boolean;
         showTwoFactor: boolean;
         oauthAccessTokenLifetimeSeconds: number;
@@ -43030,6 +43388,8 @@ export type DropEmbeddingConfigResponses = {
         animateChatPlaceholders: boolean;
         iconLogo: string | null;
         chatErrorSupportMessage: string | null;
+        announcementContent: string | null;
+        announcementExpiresAt: string | null;
         slimChatErrorUi: boolean;
         showTwoFactor: boolean;
         oauthAccessTokenLifetimeSeconds: number;
@@ -43260,6 +43620,8 @@ export type CompleteOnboardingResponses = {
         animateChatPlaceholders: boolean;
         iconLogo: string | null;
         chatErrorSupportMessage: string | null;
+        announcementContent: string | null;
+        announcementExpiresAt: string | null;
         slimChatErrorUi: boolean;
         showTwoFactor: boolean;
         oauthAccessTokenLifetimeSeconds: number;

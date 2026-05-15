@@ -355,6 +355,75 @@ describe("organization routes", () => {
     });
   });
 
+  describe("/api/organization/announcement", () => {
+    test("creates, reads, updates, and deletes a site announcement", async () => {
+      const expiresAt = "2026-06-01T12:00:00.000Z";
+      const createResponse = await app.inject({
+        method: "POST",
+        url: "/api/organization/announcement",
+        payload: {
+          content: "**Maintenance** tonight",
+          expiresAt,
+        },
+      });
+
+      expect(createResponse.statusCode).toBe(200);
+      expect(createResponse.json()).toEqual({
+        content: "**Maintenance** tonight",
+        expiresAt,
+      });
+
+      const getResponse = await app.inject({
+        method: "GET",
+        url: "/api/organization/announcement",
+      });
+
+      expect(getResponse.statusCode).toBe(200);
+      expect(getResponse.json()).toEqual({
+        content: "**Maintenance** tonight",
+        expiresAt,
+      });
+
+      const updateResponse = await app.inject({
+        method: "PATCH",
+        url: "/api/organization/announcement",
+        payload: {
+          content: "Updated announcement",
+          expiresAt: null,
+        },
+      });
+
+      expect(updateResponse.statusCode).toBe(200);
+      expect(updateResponse.json()).toEqual({
+        content: "Updated announcement",
+        expiresAt: null,
+      });
+
+      const deleteResponse = await app.inject({
+        method: "DELETE",
+        url: "/api/organization/announcement",
+      });
+
+      expect(deleteResponse.statusCode).toBe(200);
+      expect(deleteResponse.json()).toEqual({
+        content: null,
+        expiresAt: null,
+      });
+    });
+
+    test("rejects blank announcement content", async () => {
+      const response = await app.inject({
+        method: "POST",
+        url: "/api/organization/announcement",
+        payload: {
+          content: "   ",
+        },
+      });
+
+      expect(response.statusCode).toBe(400);
+    });
+  });
+
   describe("PATCH /api/organization/security-settings", () => {
     test("updates global tool policy and chat file upload settings", async () => {
       const response = await app.inject({

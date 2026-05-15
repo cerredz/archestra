@@ -3,7 +3,7 @@ title: "Access Control"
 category: Administration
 description: "Role-based access control (RBAC) system for managing user permissions in Archestra"
 order: 1
-lastUpdated: 2026-05-04
+lastUpdated: 2026-05-15
 ---
 <!--
 Check ../docs_writer_prompt.md before changing this file.
@@ -64,6 +64,7 @@ Full access to core resources and settings, but cannot manage users, roles, or i
 | Teams | `read` |
 | Identity Providers | `read` |
 | Secrets | `read` |
+| Announcements | `read`, `create`, `update`, `delete` |
 | Organization Settings | `read`, `update` |
 | Chat Agent Picker | `enable` |
 | Chat Provider Settings | `enable` |
@@ -91,6 +92,7 @@ Can manage agents, tools, and chat, with read-only access to most other resource
 | Chats | `read`, `create`, `update`, `delete` |
 | API Keys | `read`, `create`, `delete` |
 | Teams | `read` |
+| Announcements | `read` |
 | Simple View | `enable` |
 | Chat Agent Picker | `enable` |
 | Chat Provider Settings | `enable` |
@@ -123,6 +125,10 @@ The following table lists all available permissions that can be assigned to cust
 | `agentTrigger:create` | Set up new agent triggers |
 | `agentTrigger:update` | Modify agent trigger configurations |
 | `agentTrigger:delete` | Remove agent triggers |
+| `announcement:read` | View active site-wide announcements |
+| `announcement:create` | Create site-wide announcements |
+| `announcement:update` | Modify site-wide announcements |
+| `announcement:delete` | Remove site-wide announcements |
 | `apiKey:read` | View API keys |
 | `apiKey:create` | Create API keys |
 | `apiKey:delete` | Delete API keys |

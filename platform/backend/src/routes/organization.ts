@@ -41,6 +41,16 @@ import {
   UpdateSecuritySettingsSchema,
 } from "@/types";
 
+const AnnouncementSettingsSchema = z.object({
+  content: z.string().nullable(),
+  expiresAt: z.date().nullable(),
+});
+
+const UpsertAnnouncementSettingsSchema = z.object({
+  content: z.string().trim().min(1).max(5000),
+  expiresAt: z.coerce.date().nullable().optional(),
+});
+
 const organizationRoutes: FastifyPluginAsyncZod = async (fastify) => {
   fastify.get(
     "/api/organization",
@@ -60,6 +70,113 @@ const organizationRoutes: FastifyPluginAsyncZod = async (fastify) => {
       }
 
       return reply.send(organization);
+    },
+  );
+
+  fastify.get(
+    "/api/organization/announcement",
+    {
+      schema: {
+        operationId: RouteId.GetAnnouncement,
+        description: "Get the organization-wide announcement",
+        tags: ["Organization"],
+        response: constructResponseSchema(AnnouncementSettingsSchema),
+      },
+    },
+    async ({ organizationId }, reply) => {
+      const organization = await OrganizationModel.getById(organizationId);
+
+      if (!organization) {
+        throw new ApiError(404, "Organization not found");
+      }
+
+      return reply.send({
+        content: organization.announcementContent,
+        expiresAt: organization.announcementExpiresAt,
+      });
+    },
+  );
+
+  fastify.post(
+    "/api/organization/announcement",
+    {
+      schema: {
+        operationId: RouteId.CreateAnnouncement,
+        description: "Create or replace the organization-wide announcement",
+        tags: ["Organization"],
+        body: UpsertAnnouncementSettingsSchema,
+        response: constructResponseSchema(AnnouncementSettingsSchema),
+      },
+    },
+    async ({ organizationId, body }, reply) => {
+      const organization = await OrganizationModel.patch(organizationId, {
+        announcementContent: body.content,
+        announcementExpiresAt: body.expiresAt ?? null,
+      });
+
+      if (!organization) {
+        throw new ApiError(404, "Organization not found");
+      }
+
+      return reply.send({
+        content: organization.announcementContent,
+        expiresAt: organization.announcementExpiresAt,
+      });
+    },
+  );
+
+  fastify.patch(
+    "/api/organization/announcement",
+    {
+      schema: {
+        operationId: RouteId.UpdateAnnouncement,
+        description: "Update the organization-wide announcement",
+        tags: ["Organization"],
+        body: UpsertAnnouncementSettingsSchema,
+        response: constructResponseSchema(AnnouncementSettingsSchema),
+      },
+    },
+    async ({ organizationId, body }, reply) => {
+      const organization = await OrganizationModel.patch(organizationId, {
+        announcementContent: body.content,
+        announcementExpiresAt: body.expiresAt ?? null,
+      });
+
+      if (!organization) {
+        throw new ApiError(404, "Organization not found");
+      }
+
+      return reply.send({
+        content: organization.announcementContent,
+        expiresAt: organization.announcementExpiresAt,
+      });
+    },
+  );
+
+  fastify.delete(
+    "/api/organization/announcement",
+    {
+      schema: {
+        operationId: RouteId.DeleteAnnouncement,
+        description: "Delete the organization-wide announcement",
+        tags: ["Organization"],
+        response: constructResponseSchema(AnnouncementSettingsSchema),
+      },
+    },
+    async ({ organizationId }, reply) => {
+      const organization = await OrganizationModel.patch(organizationId, {
+        announcementContent: null,
+        announcementExpiresAt: null,
+      });
+
+      if (!organization) {
+        throw new ApiError(404, "Organization not found");
+      }
+
+      return reply.send({
+        content: organization.announcementContent,
+        expiresAt: organization.announcementExpiresAt,
+      });
     },
   );
 

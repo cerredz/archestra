@@ -12,6 +12,9 @@ export function useSettingsTabs() {
     ...(permissionMap?.["/settings/api-keys"]
       ? [{ label: "API Keys", href: "/settings/api-keys" }]
       : []),
+    ...(permissionMap?.["/settings/announcements"]
+      ? [{ label: "Announcements", href: "/settings/announcements" }]
+      : []),
     ...(permissionMap?.["/settings/agents"]
       ? [{ label: "Agents", href: "/settings/agents" }]
       : []),

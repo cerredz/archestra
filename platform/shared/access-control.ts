@@ -64,6 +64,7 @@ export const allAvailableActions: Record<Resource, Action[]> = {
   team: ["read", "create", "update", "delete", "admin"],
   identityProvider: ["read", "create", "update", "delete"],
   secret: ["read", "update"],
+  announcement: ["read", "create", "update", "delete"],
   organizationSettings: ["read", "update"],
 
   // UI behavior resources
@@ -117,6 +118,7 @@ export const editorPermissions: Record<Resource, Action[]> = {
   team: ["read"],
   identityProvider: ["read"],
   secret: ["read"],
+  announcement: ["read", "create", "update", "delete"],
   organizationSettings: ["read", "update"],
 
   // UI behavior resources
@@ -170,6 +172,7 @@ export const memberPermissions: Record<Resource, Action[]> = {
   team: ["read"],
   identityProvider: [],
   secret: [],
+  announcement: ["read"],
   organizationSettings: [],
 
   // UI behavior resources
@@ -326,6 +329,10 @@ export const permissionDescriptions: Record<string, string> = {
   "identityProvider:delete": "Remove identity providers",
   "secret:read": "View secrets manager configuration",
   "secret:update": "Modify secrets manager settings and test connectivity",
+  "announcement:read": "View active site-wide announcements",
+  "announcement:create": "Create site-wide announcements",
+  "announcement:update": "Modify site-wide announcements",
+  "announcement:delete": "Remove site-wide announcements",
   "apiKey:read": "View API keys",
   "apiKey:create": "Create API keys",
   "apiKey:delete": "Delete API keys",
@@ -834,6 +841,18 @@ export const requiredEndpointPermissionsMap: Partial<
   [RouteId.UpdateAppearanceSettings]: {
     organizationSettings: ["update"],
   },
+  [RouteId.GetAnnouncement]: {
+    announcement: ["read"],
+  },
+  [RouteId.CreateAnnouncement]: {
+    announcement: ["create"],
+  },
+  [RouteId.UpdateAnnouncement]: {
+    announcement: ["update"],
+  },
+  [RouteId.DeleteAnnouncement]: {
+    announcement: ["delete"],
+  },
   [RouteId.UpdateSecuritySettings]: {
     agentSettings: ["update"],
   },
@@ -1123,6 +1142,7 @@ export const requiredPagePermissionsMap: Record<string, Permissions> = {
   "/settings/roles": { ac: ["read"] },
   "/settings/identity-providers": { identityProvider: ["read"] },
   "/settings/secrets": { secret: ["read"] },
+  "/settings/announcements": { announcement: ["read"] },
   "/settings/organization": { organizationSettings: ["read"] },
   "/settings/connection": { organizationSettings: ["read"] },
 };

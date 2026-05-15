@@ -150,6 +150,12 @@ const organizationsTable = pgTable("organization", {
   /** Support contact message shown in chat error cards */
   chatErrorSupportMessage: text("chat_error_support_message"),
 
+  /** Markdown announcement displayed across the authenticated app until it expires */
+  announcementContent: text("announcement_content"),
+
+  /** Expiration time for the organization-wide announcement */
+  announcementExpiresAt: timestamp("announcement_expires_at"),
+
   /** When enabled, chat shows only support text plus correlation IDs in error cards */
   slimChatErrorUi: boolean("slim_chat_error_ui").notNull().default(false),
 

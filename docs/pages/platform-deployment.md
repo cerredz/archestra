@@ -661,6 +661,10 @@ The following environment variables can be used to configure Archestra Platform.
   - Highly recommended for production.
   - If users access the platform via a LAN IP (e.g., `http://192.168.1.5:3000`), set this to that URL
 
+- **`ARCHESTRA_MAINTENANCE_MODE_MESSAGE`** - When set to a non-empty string, the frontend shows a maintenance page for app routes and returns `503` for proxied API requests.
+  - Default: unset
+  - Example: `ARCHESTRA_MAINTENANCE_MODE_MESSAGE="Scheduled database maintenance is in progress."`
+
 - **`ARCHESTRA_MCP_SANDBOX_DOMAIN`** - Wildcard domain for MCP App sandbox isolation. Gives each MCP server a unique subdomain origin, enabling localStorage, CORS, and OAuth for MCP Apps. Not needed for local development (automatic localhost swap provides isolation).
   - Example: `mcp.example.com`
   - Requires wildcard DNS (`*.mcp.example.com`) and wildcard TLS certificate pointing to the backend

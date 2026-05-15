@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ConversationSearchProvider } from "@/components/conversation-search-provider";
 import { ImpersonationBanner } from "@/components/impersonation-banner";
 import { OnboardingDialogWrapper } from "@/components/onboarding-dialog-wrapper";
+import { SiteAnnouncementBar } from "@/components/site-announcement-bar";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { Toaster } from "@/components/ui/sonner";
 import { Version } from "@/components/version";
@@ -71,6 +72,7 @@ export function AppShell({ children }: AppShellProps) {
           <SidebarTrigger className="cursor-pointer hover:bg-accent transition-colors rounded-md p-2 -ml-2" />
           <div id="mobile-header-actions" className="flex items-center gap-2" />
         </header>
+        <SiteAnnouncementBar />
         <div className="flex-1 min-w-0 flex flex-col">
           <div className="flex-1 flex flex-col">{children}</div>
           <Version />

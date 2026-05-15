@@ -22,12 +22,15 @@ describe("proxy", () => {
     ARCHESTRA_FRONTEND_URL: process.env.ARCHESTRA_FRONTEND_URL,
     ARCHESTRA_INTERNAL_API_BASE_URL:
       process.env.ARCHESTRA_INTERNAL_API_BASE_URL,
+    ARCHESTRA_MAINTENANCE_MODE_MESSAGE:
+      process.env.ARCHESTRA_MAINTENANCE_MODE_MESSAGE,
   };
 
   beforeEach(() => {
     // Reset env vars before each test
     delete process.env.ARCHESTRA_FRONTEND_URL;
     delete process.env.ARCHESTRA_INTERNAL_API_BASE_URL;
+    delete process.env.ARCHESTRA_MAINTENANCE_MODE_MESSAGE;
     // Suppress console.log during tests
     vi.spyOn(console, "log").mockImplementation(() => {});
   });
@@ -44,6 +47,12 @@ describe("proxy", () => {
         originalEnv.ARCHESTRA_INTERNAL_API_BASE_URL;
     } else {
       delete process.env.ARCHESTRA_INTERNAL_API_BASE_URL;
+    }
+    if (originalEnv.ARCHESTRA_MAINTENANCE_MODE_MESSAGE) {
+      process.env.ARCHESTRA_MAINTENANCE_MODE_MESSAGE =
+        originalEnv.ARCHESTRA_MAINTENANCE_MODE_MESSAGE;
+    } else {
+      delete process.env.ARCHESTRA_MAINTENANCE_MODE_MESSAGE;
     }
     vi.restoreAllMocks();
   });
@@ -96,6 +105,54 @@ describe("proxy", () => {
       const response = proxy(request);
 
       expect(response.headers.get("x-middleware-next")).toBe("1");
+    });
+  });
+
+  describe("maintenance mode", () => {
+    beforeEach(() => {
+      process.env.ARCHESTRA_MAINTENANCE_MODE_MESSAGE =
+        "Scheduled maintenance is in progress";
+    });
+
+    it("rewrites app pages to the maintenance page", () => {
+      const request = createMockRequest({
+        method: "GET",
+        url: "/settings",
+      });
+
+      const response = proxy(request);
+
+      expect(response.headers.get("x-middleware-rewrite")).toContain(
+        "/maintenance",
+      );
+    });
+
+    it("allows the maintenance page itself", () => {
+      const request = createMockRequest({
+        method: "GET",
+        url: "/maintenance",
+      });
+
+      const response = proxy(request);
+
+      expect(response.headers.get("x-middleware-next")).toBe("1");
+    });
+
+    it("returns a 503 JSON response for API requests", async () => {
+      const request = createMockRequest({
+        method: "GET",
+        url: "/api/profiles",
+      });
+
+      const response = proxy(request);
+
+      expect(response.status).toBe(503);
+      await expect(response.json()).resolves.toEqual({
+        error: {
+          message: "Scheduled maintenance is in progress",
+          type: "service_unavailable",
+        },
+      });
     });
   });
 

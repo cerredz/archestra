@@ -236,6 +236,8 @@ const extendedFields = {
   chatLinks: z.array(OrganizationChatLinkSchema).nullable(),
   onboardingWizard: OnboardingWizardSchema.nullable(),
   chatErrorSupportMessage: z.string().nullable(),
+  announcementContent: z.string().nullable(),
+  announcementExpiresAt: z.date().nullable(),
   slimChatErrorUi: z.boolean(),
   chatPlaceholders: z.array(z.string()).nullable(),
   animateChatPlaceholders: z.boolean(),
